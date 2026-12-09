@@ -163,7 +163,7 @@ class _HomeView extends StatelessWidget {
       child: ListView.separated(
         scrollDirection: .horizontal,
         itemCount: AppData.categories.length,
-        separatorBuilder: (_, __) => const SizedBox(width: NumberConstant.categoryChipGap),
+        separatorBuilder: (_, _) => const SizedBox(width: NumberConstant.categoryChipGap),
         itemBuilder: (ctx, index) => _buildCategoryChip(
           category: AppData.categories[index],
           isSelected: index == selectedIndex,
@@ -208,7 +208,7 @@ class _HomeView extends StatelessWidget {
       child: ListView.separated(
         scrollDirection: .horizontal,
         itemCount: AppData.featuredProducts.length,
-        separatorBuilder: (_, __) => const SizedBox(width: NumberConstant.featuredCardGap),
+        separatorBuilder: (_, _) => const SizedBox(width: NumberConstant.featuredCardGap),
         itemBuilder: (_, index) => _buildFeaturedCard(AppData.featuredProducts[index]),
       ),
     );
@@ -266,7 +266,7 @@ class _HomeView extends StatelessWidget {
           child: ListView.separated(
             scrollDirection: .horizontal,
             itemCount: section.products.length,
-            separatorBuilder: (_, __) => const SizedBox(width: NumberConstant.beverageCardGap),
+            separatorBuilder: (_, _) => const SizedBox(width: NumberConstant.beverageCardGap),
             itemBuilder: (_, index) => _buildBeverageCard(section.products[index]),
           ),
         ),
