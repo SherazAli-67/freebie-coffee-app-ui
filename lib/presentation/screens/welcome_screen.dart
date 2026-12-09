@@ -21,12 +21,7 @@ class WelcomeScreen extends StatelessWidget {
           _buildBackground(),
           SafeArea(
             child: Padding(
-              padding: .fromLTRB(
-                NumberConstant.horizontalPadding,
-                0,
-                NumberConstant.horizontalPadding,
-                24,
-              ),
+              padding: .fromLTRB(NumberConstant.horizontalPadding, 0, NumberConstant.horizontalPadding, 24,),
               child: Column(
                 children: [
                   const Spacer(flex: 5),
@@ -38,10 +33,10 @@ class WelcomeScreen extends StatelessWidget {
                     ],
                   ),
                   const Spacer(flex: 2),
-                  PrimaryButton(
+                  /*PrimaryButton(
                     label: StringConst.getStarted,
                     onTap: () => context.go(NamedRoutes.home.routeName),
-                  ),
+                  ),*/
                 ],
               ),
             ),
@@ -52,14 +47,12 @@ class WelcomeScreen extends StatelessWidget {
   }
 
   Widget _buildBackground() {
+    return SizedBox();
     return Opacity(
       opacity: 0.7,
       child: Image.asset(
         AssetRes.coffeeBeansBg,
         fit: .cover,
-        width: double.infinity,
-        height: double.infinity,
-        alignment: .topCenter,
       ),
     );
   }
@@ -68,8 +61,9 @@ class WelcomeScreen extends StatelessWidget {
     return Column(
       spacing: 8,
       children: [
-        Image.asset(AssetRes.logoCup, height: 52, width: 52),
-        Text(StringConst.brandName.toUpperCase(), style: AppTextStyles.brandTracking),
+        //logoCup, heightWidth: 52
+        //StringConst.brandName.toUpperCase()
+        Text('', style: AppTextStyles.brandTracking),
       ],
     );
   }
@@ -81,11 +75,14 @@ class WelcomeScreen extends StatelessWidget {
         Column(
           spacing: 4,
           children: [
-            Text(StringConst.findYourFavorite, style: AppTextStyles.onboardingTitle, textAlign: .center),
-            Text(StringConst.brandName, style: AppTextStyles.onboardingHeadline, textAlign: .center),
+            //StringConst.findYourFavorite
+            Text('', style: AppTextStyles.onboardingTitle, textAlign: .center),
+            //StringConst.brandName
+            Text('', style: AppTextStyles.onboardingHeadline, textAlign: .center),
           ],
         ),
-        Text(StringConst.onboardingSubtitle, style: AppTextStyles.onboardingSubtitle, textAlign: .center),
+        //StringConst.onboardingSubtitle
+        Text('', style: AppTextStyles.onboardingSubtitle, textAlign: .center),
       ],
     );
   }

@@ -8,7 +8,7 @@ class StringConst {
       "We're coffee shop, beer and wine bar,\n& event space for performing arts";
   static const getStarted = 'Get Started';
   static const hiPrefix = 'Hi,';
-  static const userName = 'William';
+  static const userName = 'Sheraz';
   static const searchHint = 'Coffee shop, beer & wine...';
   static const seeAll = 'See All';
   static const frozenBeverages = 'Frozen Beverages';

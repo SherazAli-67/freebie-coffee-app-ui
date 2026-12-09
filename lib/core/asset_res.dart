@@ -2,7 +2,7 @@ class AssetRes {
   static const _imagesPath = 'assets/images/';
   static const _svgsPath = 'assets/svgs/';
 
-  static const coffeeBeansBg = '${_imagesPath}coffee_beans_bg.jpeg';
+  static const coffeeBeansBg = '${_imagesPath}coffee_beans.png';
   static const logoCup = '${_imagesPath}logo_cup.png';
   static const avatar = '${_imagesPath}avatar.png';
 

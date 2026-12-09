@@ -38,10 +38,11 @@ class _HomeView extends StatelessWidget {
             left: 0,
             right: 0,
             height: MediaQuery.sizeOf(context).height * 0.35,
-            child: Opacity(
+            child: SizedBox(),
+            /*child: Opacity(
               opacity: 0.14,
               child: Image.asset(AssetRes.coffeeBeansBg, fit: .cover, alignment: .topCenter),
-            ),
+            ),*/
           ),
           SafeArea(
             bottom: false,
@@ -88,9 +89,10 @@ class _HomeView extends StatelessWidget {
       mainAxisAlignment: .center,
       spacing: 14,
       children: [
-        Image.asset(AssetRes.logoCup, height: 40, width: 40),
+        //logoCup, heightWidth: 40,
+        //'${StringConst.brandNameLine1}\n${StringConst.brandNameLine2}'.toUpperCase()
         Text(
-          '${StringConst.brandNameLine1}\n${StringConst.brandNameLine2}'.toUpperCase(),
+          '',
           style: AppTextStyles.brandHeader,
           textAlign: .center,
         ),
@@ -105,21 +107,24 @@ class _HomeView extends StatelessWidget {
       children: [
         Row(
           children: [
-            ClipOval(
+          /*  ClipOval(
               child: Image.asset(AppData.userAvatar, height: 42, width: 42, fit: .cover),
-            ),
+            ),*/
             const Spacer(),
             Padding(
               padding: .symmetric(vertical: 12),
-              child: SvgPicture.asset(AssetRes.icMenu),
+              //icMenu
+              child: const SizedBox()
             ),
           ],
         ),
         Text.rich(
           TextSpan(
             children: [
-              TextSpan(text: StringConst.hiPrefix, style: AppTextStyles.greeting),
-              TextSpan(text: ' ${AppData.userName}', style: AppTextStyles.greetingName),
+              // StringConst.hiPrefix,
+              // ${AppData.userName}
+              TextSpan(text: '', style: AppTextStyles.greeting),
+              TextSpan(text: '', style: AppTextStyles.greetingName),
             ],
           ),
         ),
@@ -131,23 +136,25 @@ class _HomeView extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         borderRadius: .circular(NumberConstant.searchBorderRadius),
-        border: .all(color: AppColors.searchBorder),
+        // border: .all(color: AppColors.searchBorder),
       ),
       padding: .symmetric(horizontal: 16, vertical: 14),
       child: Row(
         spacing: 13,
         children: [
-          SvgPicture.asset(AssetRes.icSearch),
+          //icSearch,
+          //StringConst.searchHint
           Expanded(
-            child: Text(StringConst.searchHint, style: AppTextStyles.searchHint),
+            child: Text('', style: AppTextStyles.searchHint),
           ),
           Column(
             spacing: 2,
             children: [
-              SvgPicture.asset(AssetRes.icFilterTop),
+              //icFilter
               Transform.flip(
                 flipY: true,
-                child: SvgPicture.asset(AssetRes.icFilterBottom),
+                //icFilterBottom
+                child: const SizedBox()
               ),
             ],
           ),
@@ -182,18 +189,19 @@ class _HomeView extends StatelessWidget {
       onTap: onTap,
       child: Container(
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.gold : AppColors.categoryInactiveBg,
-          borderRadius: .circular(NumberConstant.categoryChipRadius),
-          border: isSelected ? null : .all(color: AppColors.categoryInactiveBorder),
+          // color: isSelected ? AppColors.gold : AppColors.categoryInactiveBg,
+          // borderRadius: .circular(NumberConstant.categoryChipRadius),
+          // border: isSelected ? null : .all(color: AppColors.categoryInactiveBorder),
         ),
         padding: .symmetric(horizontal: 14, vertical: 7),
         child: Row(
           spacing: 6,
           mainAxisSize: .min,
           children: [
-            Image.asset(category.icon, height: 16, width: 16),
+            //category.icon, height, width: 16
+            //category.name,
             Text(
-              category.name,
+             '',
               style: isSelected ? AppTextStyles.categorySelected : AppTextStyles.categoryUnselected,
             ),
           ],
@@ -218,8 +226,8 @@ class _HomeView extends StatelessWidget {
     return Container(
       width: NumberConstant.featuredCardWidth,
       decoration: BoxDecoration(
-        color: product.isHighlighted ? AppColors.accentBrown : AppColors.cardSurface,
-        borderRadius: .circular(NumberConstant.cardBorderRadius),
+        // color: product.isHighlighted ? AppColors.accentBrown : AppColors.cardSurface,
+        // borderRadius: .circular(NumberConstant.cardBorderRadius),
       ),
       padding: .symmetric(vertical: 8, horizontal: 12),
       child: Column(
@@ -232,18 +240,21 @@ class _HomeView extends StatelessWidget {
                 height: NumberConstant.productImageSize,
                 decoration: BoxDecoration(
                   shape: .circle,
-                  color: AppColors.scaffoldBg.withValues(alpha: 0.4),
+                  // color: AppColors.scaffoldBg.withValues(alpha: 0.4),
                 ),
                 padding: .all(10),
-                child: Image.asset(product.image, fit: .contain),
+                //product.image, fit.contain
+                child: const SizedBox()
               ),
             ),
           ),
           Column(
             spacing: 4,
             children: [
-              Text(product.name, style: AppTextStyles.productName, textAlign: .center, maxLines: 1, overflow: .ellipsis),
-              Text('\$${product.price.toStringAsFixed(2)}', style: AppTextStyles.productPrice),
+              //product.name, productName,
+              Text('', style: AppTextStyles.productName, ),
+              //\$${product.price.toStringAsFixed(2)}
+              Text('', style: AppTextStyles.productPrice),
             ],
           ),
         ],
@@ -257,8 +268,10 @@ class _HomeView extends StatelessWidget {
       children: [
         Row(
           children: [
-            Expanded(child: Text(section.title, style: AppTextStyles.sectionTitle)),
-            Text(StringConst.seeAll, style: AppTextStyles.seeAll),
+            //section.title
+            Expanded(child: Text('', style: AppTextStyles.sectionTitle)),
+            //StringConst.seeAll
+            Text('', style: AppTextStyles.seeAll),
           ],
         ),
         SizedBox(
@@ -278,8 +291,8 @@ class _HomeView extends StatelessWidget {
     return Container(
       width: NumberConstant.beverageCardWidth,
       decoration: BoxDecoration(
-        color: product.isHighlighted ? AppColors.accentBrown : AppColors.cardSurface,
-        borderRadius: .circular(NumberConstant.cardBorderRadius),
+        // color: product.isHighlighted ? AppColors.accentBrown : AppColors.cardSurface,
+        // borderRadius: .circular(NumberConstant.cardBorderRadius),
       ),
       padding: .symmetric(horizontal: 14, vertical: 12),
       child: Row(
@@ -289,11 +302,12 @@ class _HomeView extends StatelessWidget {
             width: NumberConstant.productImageSize,
             height: NumberConstant.productImageSize,
             decoration: BoxDecoration(
-              shape: .circle,
-              color: AppColors.scaffoldBg.withValues(alpha: 0.4),
+              // shape: .circle,
+              // color: AppColors.scaffoldBg.withValues(alpha: 0.4),
             ),
             padding: .all(10),
-            child: Image.asset(product.image, fit: .contain),
+            //product.image, fit.contain
+            child: const SizedBox()
           ),
           Expanded(
             child: Column(
@@ -301,8 +315,10 @@ class _HomeView extends StatelessWidget {
               crossAxisAlignment: .start,
               spacing: 4,
               children: [
-                Text(product.name, style: AppTextStyles.productName, maxLines: 1, overflow: .ellipsis),
-                Text('\$${product.price.toStringAsFixed(2)}', style: AppTextStyles.productPrice),
+                //product.name
+                Text('', style: AppTextStyles.productName,),
+                //\$${product.price.toStringAsFixed(2)}
+                Text('', style: AppTextStyles.productPrice),
               ],
             ),
           ),

@@ -11,7 +11,7 @@ GoRouter router = GoRouter(
   routes: [
     GoRoute(
       path: NamedRoutes.welcome.routeName,
-      builder: (ctx, state) => const WelcomeScreen(),
+      builder: (ctx, state) => const HomeScreen(),
     ),
     StatefulShellRoute.indexedStack(
       builder: (ctx, state, navigationShell) => ShellScreen(navigationShell: navigationShell),
