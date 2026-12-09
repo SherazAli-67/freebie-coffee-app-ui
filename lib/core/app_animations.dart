@@ -9,7 +9,6 @@ class AppAnimations {
   static const Curve selection = Curves.easeInOut;
 }
 
-/// One-shot fade + slide-up entrance with an optional start delay.
 class FadeSlideIn extends StatefulWidget {
   final Widget child;
   final Duration delay;
@@ -73,7 +72,6 @@ class _FadeSlideInState extends State<FadeSlideIn>
   }
 }
 
-/// Scales down slightly while pressed for tactile feedback.
 class PressableScale extends StatefulWidget {
   final Widget child;
   final VoidCallback onTap;

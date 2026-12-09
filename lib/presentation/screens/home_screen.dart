@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:freebie_coffee_app_ui/constants/number_constant.dart';
 import 'package:freebie_coffee_app_ui/constants/string_const.dart';
+import 'package:freebie_coffee_app_ui/core/app_animations.dart';
 import 'package:freebie_coffee_app_ui/core/app_colors.dart';
 import 'package:freebie_coffee_app_ui/core/app_data.dart';
 import 'package:freebie_coffee_app_ui/core/app_textstyles.dart';
@@ -29,6 +30,10 @@ class HomeScreen extends StatelessWidget {
 class _HomeView extends StatelessWidget {
   const _HomeView();
 
+  static const _stagger = Duration(milliseconds: 80);
+
+  static String productHeroTag(String id) => 'product-image-$id';
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -40,7 +45,6 @@ class _HomeView extends StatelessWidget {
             left: 0,
             right: 0,
             height: MediaQuery.sizeOf(context).height * 0.35,
-
             child: Opacity(
               opacity: 0.14,
               child: Image.asset(AssetRes.coffeeBeansBg, fit: .cover, alignment: .topCenter),
@@ -67,11 +71,24 @@ class _HomeView extends StatelessWidget {
                           spacing: 20,
                           crossAxisAlignment: .start,
                           children: [
-                            _buildGreetingRow(),
-                            _buildSearchField(),
-                            _buildCategories(context),
-                            _buildFeaturedProducts(),
-                            ...AppData.beverageSections.map((section) => _buildBeverageSection(context, section)),
+                            FadeSlideIn(
+                              child: _buildGreetingRow(),
+                            ),
+                            FadeSlideIn(
+                              delay: _stagger,
+                              child: _buildSearchField(),
+                            ),
+                            FadeSlideIn(
+                              delay: _stagger * 2,
+                              child: _buildCategories(context),
+                            ),
+                            FadeSlideIn(
+                              delay: _stagger * 3,
+                              child: _buildFeaturedProducts(),
+                            ),
+                            ...AppData.beverageSections.map(
+                              (section) => _buildBeverageSection(context, section),
+                            ),
                           ],
                         ),
                       ],
@@ -91,8 +108,6 @@ class _HomeView extends StatelessWidget {
       mainAxisAlignment: .center,
       spacing: 14,
       children: [
-        //logoCup, heightWidth: 40,
-        //'${StringConst.brandNameLine1}\n${StringConst.brandNameLine2}'.toUpperCase()
         Text(
           '',
           style: AppTextStyles.brandHeader,
@@ -115,16 +130,13 @@ class _HomeView extends StatelessWidget {
             const Spacer(),
             Padding(
               padding: .symmetric(vertical: 12),
-              //icMenu
-              child: SvgPicture.asset(AssetRes.icMenu)
+              child: SvgPicture.asset(AssetRes.icMenu),
             ),
           ],
         ),
         Text.rich(
           TextSpan(
             children: [
-              // ,
-              //
               TextSpan(text: StringConst.hiPrefix, style: AppTextStyles.greeting),
               TextSpan(text: '  ${AppData.userName}', style: AppTextStyles.greetingName),
             ],
@@ -144,22 +156,17 @@ class _HomeView extends StatelessWidget {
       child: Row(
         spacing: 13,
         children: [
-          //icSearch,
           SvgPicture.asset(AssetRes.icSearch),
-
-          //StringConst.searchHint
           Expanded(
             child: Text(StringConst.searchHint, style: AppTextStyles.searchHint),
           ),
           Column(
             spacing: 2,
             children: [
-              //icFilter
               SvgPicture.asset(AssetRes.icFilterTop),
               Transform.flip(
                 flipY: true,
-                //icFilterBottom
-                child: SvgPicture.asset(AssetRes.icFilterBottom)
+                child: SvgPicture.asset(AssetRes.icFilterBottom),
               ),
             ],
           ),
@@ -192,23 +199,29 @@ class _HomeView extends StatelessWidget {
   }) {
     return GestureDetector(
       onTap: onTap,
-      child: Container(
+      child: AnimatedContainer(
+        duration: AppAnimations.fast,
+        curve: AppAnimations.selection,
         decoration: BoxDecoration(
           color: isSelected ? AppColors.gold : AppColors.categoryInactiveBg,
           borderRadius: .circular(NumberConstant.categoryChipRadius),
-          border: isSelected ? null : .all(color: AppColors.categoryInactiveBorder),
+          border: .all(
+            color: isSelected ? Colors.transparent : AppColors.categoryInactiveBorder,
+          ),
         ),
         padding: .symmetric(horizontal: 14, vertical: 7),
         child: Row(
           spacing: 6,
           mainAxisSize: .min,
           children: [
-            //category.icon, height, width: 16
-            Image.asset(category.icon, height: 16,),
-            //category.name,
-            Text(
-             category.name,
-              style: isSelected ? AppTextStyles.categorySelected : AppTextStyles.categoryUnselected,
+            Image.asset(category.icon, height: 16),
+            AnimatedDefaultTextStyle(
+              duration: AppAnimations.fast,
+              curve: AppAnimations.selection,
+              style: isSelected
+                  ? AppTextStyles.categorySelected
+                  : AppTextStyles.categoryUnselected,
+              child: Text(category.name),
             ),
           ],
         ),
@@ -229,7 +242,7 @@ class _HomeView extends StatelessWidget {
   }
 
   Widget _buildFeaturedCard(BuildContext context, ProductModel product) {
-    return GestureDetector(
+    return PressableScale(
       onTap: () => context.push(NamedRoutes.productDetail.pathWithId(product.id)),
       child: Container(
         width: NumberConstant.featuredCardWidth,
@@ -243,15 +256,18 @@ class _HomeView extends StatelessWidget {
           children: [
             Expanded(
               child: Center(
-                child: Container(
-                  width: NumberConstant.productImageSize,
-                  height: NumberConstant.productImageSize,
-                  decoration: BoxDecoration(
-                    shape: .circle,
-                    color: AppColors.scaffoldBg.withValues(alpha: 0.4),
+                child: Hero(
+                  tag: productHeroTag(product.id),
+                  child: Container(
+                    width: NumberConstant.productImageSize,
+                    height: NumberConstant.productImageSize,
+                    decoration: BoxDecoration(
+                      shape: .circle,
+                      color: AppColors.scaffoldBg.withValues(alpha: 0.4),
+                    ),
+                    padding: .all(10),
+                    child: Image.asset(product.image, fit: .contain),
                   ),
-                  padding: .all(10),
-                  child: Image.asset(product.image, fit: .contain),
                 ),
               ),
             ),
@@ -292,7 +308,7 @@ class _HomeView extends StatelessWidget {
   }
 
   Widget _buildBeverageCard(BuildContext context, ProductModel product) {
-    return GestureDetector(
+    return PressableScale(
       onTap: () => context.push(NamedRoutes.productDetail.pathWithId(product.id)),
       child: Container(
         width: NumberConstant.beverageCardWidth,
@@ -304,15 +320,18 @@ class _HomeView extends StatelessWidget {
         child: Row(
           spacing: 12,
           children: [
-            Container(
-              width: NumberConstant.productImageSize,
-              height: NumberConstant.productImageSize,
-              decoration: BoxDecoration(
-                shape: .circle,
-                color: AppColors.scaffoldBg.withValues(alpha: 0.4),
+            Hero(
+              tag: productHeroTag(product.id),
+              child: Container(
+                width: NumberConstant.productImageSize,
+                height: NumberConstant.productImageSize,
+                decoration: BoxDecoration(
+                  shape: .circle,
+                  color: AppColors.scaffoldBg.withValues(alpha: 0.4),
+                ),
+                padding: .all(10),
+                child: Image.asset(product.image, fit: .contain),
               ),
-              padding: .all(10),
-              child: Image.asset(product.image, fit: .contain),
             ),
             Expanded(
               child: Column(
