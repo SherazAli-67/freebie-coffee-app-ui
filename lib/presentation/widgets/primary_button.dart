@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:freebie_coffee_app_ui/constants/number_constant.dart';
+import 'package:freebie_coffee_app_ui/core/app_animations.dart';
 import 'package:freebie_coffee_app_ui/core/app_colors.dart';
 import 'package:freebie_coffee_app_ui/core/app_textstyles.dart';
 
@@ -15,7 +16,7 @@ class PrimaryButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return PressableScale(
       onTap: onTap,
       child: Container(
         width: double.infinity,

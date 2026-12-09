@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:freebie_coffee_app_ui/constants/number_constant.dart';
 import 'package:freebie_coffee_app_ui/constants/string_const.dart';
+import 'package:freebie_coffee_app_ui/core/app_animations.dart';
 import 'package:freebie_coffee_app_ui/core/app_colors.dart';
 import 'package:freebie_coffee_app_ui/core/app_textstyles.dart';
 import 'package:freebie_coffee_app_ui/core/asset_res.dart';
@@ -8,8 +9,39 @@ import 'package:freebie_coffee_app_ui/presentation/widgets/primary_button.dart';
 import 'package:freebie_coffee_app_ui/routing/router.dart';
 import 'package:go_router/go_router.dart';
 
-class WelcomeScreen extends StatelessWidget {
+class WelcomeScreen extends StatefulWidget {
   const WelcomeScreen({super.key});
+
+  @override
+  State<WelcomeScreen> createState() => _WelcomeScreenState();
+}
+
+class _WelcomeScreenState extends State<WelcomeScreen>
+    with SingleTickerProviderStateMixin {
+  static const _stagger = Duration(milliseconds: 80);
+  static const _bgTargetOpacity = 0.7;
+
+  late final AnimationController _bgController;
+  late final Animation<double> _bgOpacity;
+
+  @override
+  void initState() {
+    super.initState();
+    _bgController = AnimationController(
+      vsync: this,
+      duration: AppAnimations.slow,
+    );
+    _bgOpacity = Tween<double>(begin: 0, end: _bgTargetOpacity).animate(
+      CurvedAnimation(parent: _bgController, curve: AppAnimations.entrance),
+    );
+    _bgController.forward();
+  }
+
+  @override
+  void dispose() {
+    _bgController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +53,12 @@ class WelcomeScreen extends StatelessWidget {
           _buildBackground(),
           SafeArea(
             child: Padding(
-              padding: .fromLTRB(NumberConstant.horizontalPadding, 0, NumberConstant.horizontalPadding, 24,),
+              padding: .fromLTRB(
+                NumberConstant.horizontalPadding,
+                0,
+                NumberConstant.horizontalPadding,
+                24,
+              ),
               child: Column(
                 children: [
                   const Spacer(flex: 5),
@@ -33,10 +70,13 @@ class WelcomeScreen extends StatelessWidget {
                     ],
                   ),
                   const Spacer(flex: 2),
-                  /*PrimaryButton(
-                    label: StringConst.getStarted,
-                    onTap: () => context.go(NamedRoutes.home.routeName),
-                  ),*/
+                  FadeSlideIn(
+                    delay: _stagger * 4,
+                    child: PrimaryButton(
+                      label: StringConst.getStarted,
+                      onTap: () => context.go(NamedRoutes.home.routeName),
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -47,9 +87,8 @@ class WelcomeScreen extends StatelessWidget {
   }
 
   Widget _buildBackground() {
-    return SizedBox();
-    return Opacity(
-      opacity: 0.7,
+    return FadeTransition(
+      opacity: _bgOpacity,
       child: Image.asset(
         AssetRes.coffeeBeansBg,
         fit: .cover,
@@ -61,9 +100,16 @@ class WelcomeScreen extends StatelessWidget {
     return Column(
       spacing: 8,
       children: [
-        //logoCup, heightWidth: 52
-        //StringConst.brandName.toUpperCase()
-        Text('', style: AppTextStyles.brandTracking),
+        FadeSlideIn(
+          child: Image.asset(AssetRes.logoCup, height: 52),
+        ),
+        FadeSlideIn(
+          delay: _stagger,
+          child: Text(
+            StringConst.brandName.toUpperCase(),
+            style: AppTextStyles.brandTracking,
+          ),
+        ),
       ],
     );
   }
@@ -75,14 +121,32 @@ class WelcomeScreen extends StatelessWidget {
         Column(
           spacing: 4,
           children: [
-            //StringConst.findYourFavorite
-            Text('', style: AppTextStyles.onboardingTitle, textAlign: .center),
-            //StringConst.brandName
-            Text('', style: AppTextStyles.onboardingHeadline, textAlign: .center),
+            FadeSlideIn(
+              delay: _stagger * 2,
+              child: Text(
+                StringConst.findYourFavorite,
+                style: AppTextStyles.onboardingTitle,
+                textAlign: .center,
+              ),
+            ),
+            FadeSlideIn(
+              delay: _stagger * 3,
+              child: Text(
+                StringConst.brandName,
+                style: AppTextStyles.onboardingHeadline,
+                textAlign: .center,
+              ),
+            ),
           ],
         ),
-        //StringConst.onboardingSubtitle
-        Text('', style: AppTextStyles.onboardingSubtitle, textAlign: .center),
+        FadeSlideIn(
+          delay: _stagger * 3 + const Duration(milliseconds: 40),
+          child: Text(
+            StringConst.onboardingSubtitle,
+            style: AppTextStyles.onboardingSubtitle,
+            textAlign: .center,
+          ),
+        ),
       ],
     );
   }
