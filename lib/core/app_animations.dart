@@ -7,6 +7,8 @@ class AppAnimations {
 
   static const Curve entrance = Curves.easeOutCubic;
   static const Curve selection = Curves.easeInOut;
+
+  static String productHeroTag(String id) => 'product-image-$id';
 }
 
 class FadeSlideIn extends StatefulWidget {

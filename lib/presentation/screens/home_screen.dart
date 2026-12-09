@@ -32,8 +32,6 @@ class _HomeView extends StatelessWidget {
 
   static const _stagger = Duration(milliseconds: 80);
 
-  static String productHeroTag(String id) => 'product-image-$id';
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -257,7 +255,7 @@ class _HomeView extends StatelessWidget {
             Expanded(
               child: Center(
                 child: Hero(
-                  tag: productHeroTag(product.id),
+                  tag: AppAnimations.productHeroTag(product.id),
                   child: Container(
                     width: NumberConstant.productImageSize,
                     height: NumberConstant.productImageSize,
@@ -321,7 +319,7 @@ class _HomeView extends StatelessWidget {
           spacing: 12,
           children: [
             Hero(
-              tag: productHeroTag(product.id),
+              tag: AppAnimations.productHeroTag(product.id),
               child: Container(
                 width: NumberConstant.productImageSize,
                 height: NumberConstant.productImageSize,

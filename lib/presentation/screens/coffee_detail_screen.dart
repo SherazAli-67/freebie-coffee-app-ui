@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:freebie_coffee_app_ui/constants/number_constant.dart';
 import 'package:freebie_coffee_app_ui/constants/string_const.dart';
+import 'package:freebie_coffee_app_ui/core/app_animations.dart';
 import 'package:freebie_coffee_app_ui/core/app_colors.dart';
 import 'package:freebie_coffee_app_ui/core/app_data.dart';
 import 'package:freebie_coffee_app_ui/core/app_textstyles.dart';
@@ -41,6 +43,8 @@ class _CoffeeDetailView extends StatelessWidget {
 
   const _CoffeeDetailView({required this.product});
 
+  static const _stagger = Duration(milliseconds: 80);
+
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<CoffeeDetailProvider>();
@@ -79,24 +83,39 @@ class _CoffeeDetailView extends StatelessWidget {
                       crossAxisAlignment: .start,
                       children: [
                         _buildHeroImage(),
-                        _buildTitleBlock(),
-                        _buildDescriptionBlock(),
-                        _buildSizeBlock(provider),
-                        _buildQuantityBlock(provider),
+                        FadeSlideIn(
+                          delay: _stagger,
+                          child: _buildTitleBlock(),
+                        ),
+                        FadeSlideIn(
+                          delay: _stagger * 2,
+                          child: _buildDescriptionBlock(),
+                        ),
+                        FadeSlideIn(
+                          delay: _stagger * 3,
+                          child: _buildSizeBlock(provider),
+                        ),
+                        FadeSlideIn(
+                          delay: _stagger * 4,
+                          child: _buildQuantityBlock(provider),
+                        ),
                       ],
                     ),
                   ),
                 ),
-                Padding(
-                  padding: .fromLTRB(
-                    NumberConstant.horizontalPadding,
-                    8,
-                    NumberConstant.horizontalPadding,
-                    16,
-                  ),
-                  child: PrimaryButton(
-                    label: StringConst.addToCart,
-                    onTap: () => context.pop(),
+                FadeSlideIn(
+                  delay: _stagger * 5,
+                  child: Padding(
+                    padding: .fromLTRB(
+                      NumberConstant.horizontalPadding,
+                      8,
+                      NumberConstant.horizontalPadding,
+                      16,
+                    ),
+                    child: PrimaryButton(
+                      label: StringConst.addToCart,
+                      onTap: () => context.pop(),
+                    ),
                   ),
                 ),
               ],
@@ -118,16 +137,9 @@ class _CoffeeDetailView extends StatelessWidget {
           ),
         ),
         const Spacer(),
-        GestureDetector(
+        _FavoriteButton(
+          isFavorite: provider.isFavorite,
           onTap: provider.toggleFavorite,
-          child: Padding(
-            padding: .symmetric(horizontal: 4, vertical: 8),
-            child: Icon(
-              provider.isFavorite ? Icons.favorite : Icons.favorite_border,
-              color: provider.isFavorite ? AppColors.gold : AppColors.white,
-              size: 24,
-            ),
-          ),
         ),
       ],
     );
@@ -135,16 +147,19 @@ class _CoffeeDetailView extends StatelessWidget {
 
   Widget _buildHeroImage() {
     return Center(
-      child: Container(
-        width: NumberConstant.detailImageCircleSize,
-        height: NumberConstant.detailImageCircleSize,
-        decoration: BoxDecoration(
-          shape: .circle,
-          color: AppColors.cardSurface,
-          border: .all(color: AppColors.accentBrown.withValues(alpha: 0.5)),
+      child: Hero(
+        tag: AppAnimations.productHeroTag(product.id),
+        child: Container(
+          width: NumberConstant.detailImageCircleSize,
+          height: NumberConstant.detailImageCircleSize,
+          decoration: BoxDecoration(
+            shape: .circle,
+            color: AppColors.cardSurface,
+            border: .all(color: AppColors.accentBrown.withValues(alpha: 0.5)),
+          ),
+          padding: .all(28),
+          child: Image.asset(product.image, fit: .contain),
         ),
-        padding: .all(28),
-        child: Image.asset(product.image, fit: .contain),
       ),
     );
   }
@@ -211,16 +226,24 @@ class _CoffeeDetailView extends StatelessWidget {
   }) {
     return GestureDetector(
       onTap: onTap,
-      child: Container(
+      child: AnimatedContainer(
+        duration: AppAnimations.fast,
+        curve: AppAnimations.selection,
         decoration: BoxDecoration(
           color: isSelected ? AppColors.gold : AppColors.categoryInactiveBg,
           borderRadius: .circular(NumberConstant.categoryChipRadius),
-          border: isSelected ? null : .all(color: AppColors.categoryInactiveBorder),
+          border: .all(
+            color: isSelected ? Colors.transparent : AppColors.categoryInactiveBorder,
+          ),
         ),
         padding: .symmetric(horizontal: 22, vertical: 10),
-        child: Text(
-          option.label,
-          style: isSelected ? AppTextStyles.categorySelected : AppTextStyles.categoryUnselected,
+        child: AnimatedDefaultTextStyle(
+          duration: AppAnimations.fast,
+          curve: AppAnimations.selection,
+          style: isSelected
+              ? AppTextStyles.categorySelected
+              : AppTextStyles.categoryUnselected,
+          child: Text(option.label),
         ),
       ),
     );
@@ -236,7 +259,20 @@ class _CoffeeDetailView extends StatelessWidget {
           spacing: 18,
           children: [
             _buildQuantityButton(icon: Icons.remove, onTap: provider.decrementQuantity),
-            Text('${provider.quantity}', style: AppTextStyles.quantityValue),
+            AnimatedSwitcher(
+              duration: AppAnimations.fast,
+              transitionBuilder: (child, animation) {
+                return FadeTransition(
+                  opacity: animation,
+                  child: ScaleTransition(scale: animation, child: child),
+                );
+              },
+              child: Text(
+                '${provider.quantity}',
+                key: ValueKey(provider.quantity),
+                style: AppTextStyles.quantityValue,
+              ),
+            ),
             _buildQuantityButton(icon: Icons.add, onTap: provider.incrementQuantity),
           ],
         ),
@@ -255,6 +291,78 @@ class _CoffeeDetailView extends StatelessWidget {
         ),
         padding: .all(10),
         child: Icon(icon, color: AppColors.white, size: 18),
+      ),
+    );
+  }
+}
+
+class _FavoriteButton extends StatefulWidget {
+  final bool isFavorite;
+  final VoidCallback onTap;
+
+  const _FavoriteButton({
+    required this.isFavorite,
+    required this.onTap,
+  });
+
+  @override
+  State<_FavoriteButton> createState() => _FavoriteButtonState();
+}
+
+class _FavoriteButtonState extends State<_FavoriteButton>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+  late final Animation<double> _scale;
+  bool _mountedOnce = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: AppAnimations.normal,
+      value: 1,
+    );
+    _scale = TweenSequence<double>([
+      TweenSequenceItem(tween: Tween(begin: 1, end: 1.25), weight: 40),
+      TweenSequenceItem(tween: Tween(begin: 1.25, end: 1), weight: 60),
+    ]).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOut));
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _mountedOnce = true;
+    });
+  }
+
+  @override
+  void didUpdateWidget(covariant _FavoriteButton oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (_mountedOnce && oldWidget.isFavorite != widget.isFavorite) {
+      _controller.forward(from: 0);
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: () {
+        HapticFeedback.lightImpact();
+        widget.onTap();
+      },
+      child: Padding(
+        padding: .symmetric(horizontal: 4, vertical: 8),
+        child: ScaleTransition(
+          scale: _scale,
+          child: Icon(
+            widget.isFavorite ? Icons.favorite : Icons.favorite_border,
+            color: widget.isFavorite ? AppColors.gold : AppColors.white,
+            size: 24,
+          ),
+        ),
       ),
     );
   }

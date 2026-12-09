@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+import 'package:freebie_coffee_app_ui/core/app_animations.dart';
 import 'package:freebie_coffee_app_ui/presentation/screens/cart_screen.dart';
 import 'package:freebie_coffee_app_ui/presentation/screens/coffee_detail_screen.dart';
 import 'package:freebie_coffee_app_ui/presentation/screens/favorites_screen.dart';
@@ -16,7 +18,30 @@ GoRouter router = GoRouter(
     ),
     GoRoute(
       path: NamedRoutes.productDetail.routeName,
-      builder: (ctx, state) => CoffeeDetailScreen(productId: state.pathParameters['id'] ?? ''),
+      pageBuilder: (ctx, state) {
+        return CustomTransitionPage<void>(
+          key: state.pageKey,
+          transitionDuration: AppAnimations.normal,
+          reverseTransitionDuration: AppAnimations.fast,
+          child: CoffeeDetailScreen(productId: state.pathParameters['id'] ?? ''),
+          transitionsBuilder: (context, animation, secondaryAnimation, child) {
+            final curved = CurvedAnimation(
+              parent: animation,
+              curve: AppAnimations.entrance,
+            );
+            return FadeTransition(
+              opacity: curved,
+              child: SlideTransition(
+                position: Tween<Offset>(
+                  begin: const Offset(0, 0.05),
+                  end: Offset.zero,
+                ).animate(curved),
+                child: child,
+              ),
+            );
+          },
+        );
+      },
     ),
     StatefulShellRoute.indexedStack(
       builder: (ctx, state, navigationShell) => ShellScreen(navigationShell: navigationShell),
