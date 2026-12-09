@@ -1,4 +1,5 @@
 import 'package:freebie_coffee_app_ui/presentation/screens/cart_screen.dart';
+import 'package:freebie_coffee_app_ui/presentation/screens/coffee_detail_screen.dart';
 import 'package:freebie_coffee_app_ui/presentation/screens/favorites_screen.dart';
 import 'package:freebie_coffee_app_ui/presentation/screens/home_screen.dart';
 import 'package:freebie_coffee_app_ui/presentation/screens/profile_screen.dart';
@@ -11,7 +12,11 @@ GoRouter router = GoRouter(
   routes: [
     GoRoute(
       path: NamedRoutes.welcome.routeName,
-      builder: (ctx, state) => const HomeScreen(),
+      builder: (ctx, state) => const WelcomeScreen(),
+    ),
+    GoRoute(
+      path: NamedRoutes.productDetail.routeName,
+      builder: (ctx, state) => CoffeeDetailScreen(productId: state.pathParameters['id'] ?? ''),
     ),
     StatefulShellRoute.indexedStack(
       builder: (ctx, state, navigationShell) => ShellScreen(navigationShell: navigationShell),
@@ -58,8 +63,11 @@ enum NamedRoutes {
   home('/home'),
   favorites('/favorites'),
   cart('/cart'),
-  profile('/profile');
+  profile('/profile'),
+  productDetail('/product/:id');
 
   final String routeName;
   const NamedRoutes(this.routeName);
+
+  String pathWithId(String id) => routeName.replaceFirst(':id', id);
 }

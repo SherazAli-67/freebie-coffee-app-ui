@@ -12,4 +12,8 @@ class NumberConstant {
   static const cardBorderRadius = 12.0;
   static const buttonBorderRadius = 9.0;
   static const categoryChipRadius = 200.0;
+  static const detailHeroImageSize = 220.0;
+  static const detailImageCircleSize = 260.0;
+  static const sizeChipGap = 12.0;
 }
+

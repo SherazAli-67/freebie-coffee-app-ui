@@ -127,4 +127,47 @@ class AppTextStyles {
     fontSize: 20,
     color: AppColors.white,
   );
+
+  static const detailTitle = TextStyle(
+    fontFamily: _fontFamily,
+    fontWeight: .w700,
+    fontSize: 28,
+    color: AppColors.white,
+  );
+
+  static const detailPrice = TextStyle(
+    fontFamily: _fontFamily,
+    fontWeight: .w700,
+    fontSize: 22,
+    color: AppColors.gold,
+  );
+
+  static const detailDescription = TextStyle(
+    fontFamily: _fontFamily,
+    fontWeight: .w400,
+    fontSize: 15,
+    color: AppColors.white70,
+    height: 1.45,
+  );
+
+  static const detailSectionLabel = TextStyle(
+    fontFamily: _fontFamily,
+    fontWeight: .w600,
+    fontSize: 16,
+    color: AppColors.white,
+  );
+
+  static const detailRating = TextStyle(
+    fontFamily: _fontFamily,
+    fontWeight: .w500,
+    fontSize: 14,
+    color: AppColors.white70,
+  );
+
+  static const quantityValue = TextStyle(
+    fontFamily: _fontFamily,
+    fontWeight: .w700,
+    fontSize: 18,
+    color: AppColors.white,
+  );
 }
